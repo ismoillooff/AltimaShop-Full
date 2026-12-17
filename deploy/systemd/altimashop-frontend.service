@@ -1,0 +1,17 @@
+[Unit]
+Description=AltimaShop Frontend (TanStack Start SSR, nitro node-server)
+After=network.target altimashop-backend.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/Project/AltimaShop/Front
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=8114
+ExecStart=/usr/bin/node /root/Project/AltimaShop/Front/.output/server/index.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
